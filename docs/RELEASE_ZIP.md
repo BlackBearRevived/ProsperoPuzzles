@@ -9,7 +9,7 @@ make app
 
 On Windows, `./build.ps1` runs the same build through WSL.
 
-CI installs the [ps5-pkgkit v0.2.0 wheel](https://github.com/BlackBearRevived/ps5-pkgkit/releases/tag/v0.2.0)
+CI installs the [ps5-pkgkit v0.2.1 wheel](https://github.com/BlackBearRevived/ps5-pkgkit/releases/tag/v0.2.1)
 with pip, verifies its pinned SHA-256, and builds a PS5 homebrew `.pkg` from the
 same title folder for free Games-area apps using the fast Kraken preset.
 CI verifies the PKG and publishes
