@@ -155,7 +155,7 @@ The workflow:
 5. builds the app folder and archives it as `PPSA99006.zip` with permissions
    set to `0777` on every entry;
 6. installs the pinned ps5-pkgkit wheel with pip and builds and verifies
-   `PPSA99006.pkg` from the same staged folder for free Games-area apps; and
+   `PPSA99006.pkg` from the same staged folder for free Games-area and Media-area apps; and
 7. uploads the release files with their SHA-256 checksums.
 
 Successful builds on `main` save dependency and compiler caches. Nightly builds

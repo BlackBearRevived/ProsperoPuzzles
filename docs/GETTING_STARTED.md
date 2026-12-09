@@ -198,7 +198,7 @@ The app folder is the only build output; see
 [The app folder and release files](RELEASE_ZIP.md).
 
 `runtime/libc.prx` is a generated, ignored file included in the application.
-New tagged releases include the ZIP and its checksum. Free Games-area titles
+New tagged releases include the ZIP and its checksum. Free Games-area and Media-area titles
 also get the PKG and its checksum. Extract the ZIP before uploading its
 `<TITLE_ID>/` folder to `/data/homebrew`.
 

@@ -48,7 +48,7 @@ The release workflow checks the tag against `sce_sys/param.json`. For ordinary d
 `masterVersion` at `01.00` and increment `contentVersion` for each release.
 Change `masterVersion` only when intentionally changing the compatible release
 baseline. The workflow for each new tag publishes the app-folder ZIP and its
-checksum. Free Games-area titles also get the PKG and its checksum. A release that already has a ZIP is treated
+checksum. Free Games-area and Media-area titles also get the PKG and its checksum. A release that already has a ZIP is treated
 as complete. See [GitHub Actions and releases](../README.md#github-actions-and-releases).
 
 The loader-visible SDK and FSELF constants are internal build-format values,
