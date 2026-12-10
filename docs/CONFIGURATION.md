@@ -15,7 +15,7 @@ Change these fields together when creating a new application:
 | `titleId` | Unique `PPSA` plus five-digit application identifier. |
 | `conceptId` | Five numeric characters; normally the numeric title-ID portion. |
 | `contentId` | Package identity containing the title ID and a 16-character suffix. |
-| `contentVersion` | Application and repository release version in `NN.NNN.NNN` form. |
+| `contentVersion` | Application and repository release version in `N.NNN.NNN` form, without a leading zero. |
 | `masterVersion` | Compatible release baseline in `NN.NN` form. |
 | `downloadDataSize` | Reservation that makes `/download0` available. |
 
@@ -35,9 +35,9 @@ It derives the 16-character content suffix from the app name unless
 
 ## One version everywhere
 
-`contentVersion` uses the PS5 `NN.NNN.NNN` format. For the Git tag and
-GitHub Release, remove the leading zero from a major version of `01`–`09`.
-For example, PS5 version `01.002.003` uses tag `1.002.003`:
+`contentVersion` is written `N.NNN.NNN`, without a leading zero, and the Git
+tag and GitHub Release use exactly that string. The build and lint refuse
+`01.002.003`. For example, version `1.002.003` uses tag `1.002.003`:
 
 ```bash
 git tag 1.002.003

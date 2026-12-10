@@ -67,7 +67,8 @@ Demo available by clicking the image below.
 > **Rendering uses [ps5-opengl](https://github.com/BlackBearRevived/ps5-opengl).**
 > The app creates an OpenGL 4.6 Core context through EGL and links the
 > ps5-opengl SDK statically. The SDK release is pinned by version and checksum
-> in [`tools/fetch-opengl-sdk.sh`](tools/fetch-opengl-sdk.sh); see
+> in [`deps.json`](deps.json), with every other downloaded dependency (see
+> [Dependencies](docs/DEPENDENCIES.md)); see
 > [OpenGL integration](docs/OPENGL_INTEGRATION.md).
 
 | Identity | Value |
@@ -75,7 +76,7 @@ Demo available by clicking the image below.
 | Shell title | `ProsperoPuzzles` |
 | Title ID | `PPSA99006` |
 | Category | Game |
-| Current version | `01.000.030` |
+| Current version | `1.000.030` |
 | Version source | [`sce_sys/param.json`](sce_sys/param.json) |
 | Writable data | `/download0/prosperopuzzles` |
 
@@ -267,8 +268,8 @@ See [Architecture](docs/ARCHITECTURE.md) for how the pieces fit together.
 
 [`sce_sys/param.json`](sce_sys/param.json) is the only application identity and
 release-version source. Its PS5-format `contentVersion` is read at startup and
-shown in the library header and Settings. The GitHub tag drops the leading
-zero from the first component. For example, metadata version `01.000.030`
+shown in the library header and Settings. It is written `N.NNN.NNN` without
+a leading zero, and the GitHub tag is exactly that string: version `1.000.030`
 uses tag `1.000.030`. Push the checked commit to `main`, then push its version
 tag to build and publish the release.
 
