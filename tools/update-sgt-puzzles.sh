@@ -3,26 +3,24 @@
 # Copyright (C) 2026 BlackBearReloaded
 # SPDX-License-Identifier: GPL-3.0-or-later
 #
-# Copies the pinned upstream midend, shared libraries and the 40 official
-# games into src/third_party/sgt-puzzles, unmodified, and regenerates the
-# combined-build game list and the catalog metadata table.
+# Copies the upstream midend, shared libraries and the 40 official games into
+# src/third_party/sgt-puzzles and regenerates the combined-build game list and
+# the catalog metadata table. The commit is the sgt-puzzles entry of deps.json;
+# tools/deps.py fetches it and applies patches/sgt-puzzles/.
 #
-# usage: tools/update-sgt-puzzles.sh [commit]
+# To move to another commit:
+#   make deps-update NAME=sgt-puzzles TO=<commit> && tools/update-sgt-puzzles.sh
+#
+# usage: tools/update-sgt-puzzles.sh
 
 set -euo pipefail
 
 root=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd)
-upstream=https://git.tartarus.org/simon/puzzles.git
-commit=${1:-616da16f25da428ccda805536209095bd062676e}
-checkout="$root/.deps/sgt-puzzles-src"
+(( $# == 0 )) || { echo "usage: tools/update-sgt-puzzles.sh (the commit is in deps.json)" >&2; exit 2; }
+upstream=$(python3 "$root/tools/deps.py" get sgt-puzzles url)
+checkout=$(python3 "$root/tools/deps.py" fetch --print sgt-puzzles)
 destination="$root/src/third_party/sgt-puzzles"
 docs="$root/third_party/sgt-puzzles-docs"
-
-if [[ ! -d $checkout/.git ]]; then
-    git clone --quiet "$upstream" "$checkout"
-fi
-git -C "$checkout" fetch --quiet origin
-git -C "$checkout" checkout --quiet --detach "$commit"
 resolved=$(git -C "$checkout" rev-parse HEAD)
 
 core=(combi.c divvy.c draw-poly.c drawing.c dsf.c findloop.c grid.c latin.c laydomino.c
@@ -56,10 +54,10 @@ cp -- "$checkout/LICENCE" "$destination/LICENCE"
 cp -- "$checkout/LICENCE" "$checkout/puzzles.but" "$checkout/README" "$docs/"
 printf '%s\n%s\n' "$upstream" "$resolved" > "$destination/UPSTREAM"
 
-# Local fixes to upstream, each documented in its patch header.
+# Local fixes to upstream, each documented in its patch header; tools/deps.py
+# applied them to the checkout the files above were copied from.
 shopt -s nullglob
-for patch_file in "$root"/patches/sgt/*.patch; do
-    patch --quiet --forward -p1 -d "$destination" < "$patch_file"
+for patch_file in "$root"/patches/sgt-puzzles/*.patch; do
     printf 'patched: %s\n' "${patch_file##*/}" >> "$destination/UPSTREAM"
 done
 shopt -u nullglob

@@ -10,9 +10,9 @@
 namespace ppz
 {
 
-// The "contentVersion" value (PlayStation NN.NNN.NNN, e.g. "01.000.000") from
-// param.json text, or "" when it is missing or malformed. Release tags use the
-// same string, so what the app shows matches the GitHub release.
+// The "contentVersion" value (N.NNN.NNN, e.g. "1.000.030"; NN.NNN.NNN is read
+// too) from param.json text, or "" when it is missing or malformed. Release
+// tags use the same string, so what the app shows matches the GitHub release.
 std::string content_version(std::string_view param_json);
 
 // The "titleId" value (four capital letters and five digits, e.g. "PPSA99006")

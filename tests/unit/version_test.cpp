@@ -15,6 +15,7 @@ TEST(Version, ReadsContentVersion)
     EXPECT_EQ(ppz::content_version(R"({"titleId": "PPSA99006", "contentVersion": "01.002.030"})"),
               "01.002.030");
     EXPECT_EQ(ppz::content_version(R"({"contentVersion":"12.345.678","x":1})"), "12.345.678");
+    EXPECT_EQ(ppz::content_version(R"({"contentVersion": "1.000.030"})"), "1.000.030");
 }
 
 TEST(Version, ReadsTitleId)
@@ -34,6 +35,8 @@ TEST(Version, RejectsMissingOrMalformed)
     EXPECT_EQ(ppz::content_version("{}"), "");
     EXPECT_EQ(ppz::content_version(R"({"contentVersion": "1.0.0"})"), "");
     EXPECT_EQ(ppz::content_version(R"({"contentVersion": "01.00a.000"})"), "");
+    EXPECT_EQ(ppz::content_version(R"({"contentVersion": "1.00.0300"})"), "");
+    EXPECT_EQ(ppz::content_version(R"({"contentVersion": "123.000.000"})"), "");
     EXPECT_EQ(ppz::content_version(R"({"contentVersion": )"), "");
 }
 
@@ -41,6 +44,8 @@ TEST(Version, TheRepositoryParamJsonHasOne)
 {
     const std::string version =
         ppz::read_content_version(std::string(PPZ_SOURCE_DIR) + "/sce_sys/param.json");
-    EXPECT_EQ(version.size(), 10u) << version;
+    // N.NNN.NNN, the release tag as written (no leading zero).
+    EXPECT_EQ(version.size(), 9u) << version;
+    EXPECT_NE(version.front(), '0') << version;
     EXPECT_EQ(ppz::read_content_version("/nonexistent/param.json"), "");
 }

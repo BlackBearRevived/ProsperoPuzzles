@@ -14,7 +14,7 @@ namespace ppz
 struct UpdateOffer
 {
     bool installable = false; // the app can install it by itself
-    std::string version;      // the release's name ("01.000.020")
+    std::string version;      // the release's name ("1.000.020")
     std::string available;    // its content version
     std::uint64_t size = 0;   // the download in bytes; 0 when the catalog doesn't say
 };

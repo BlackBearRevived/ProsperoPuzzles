@@ -7,6 +7,8 @@ set -euo pipefail
 root=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd)
 cxx=$(command -v "${HOST_CXX:-clang++}")
 mkdir -p "$root/build/host" "$root/assets/fonts"
+# bake_font.cpp includes third_party/stb, placed from deps.json.
+python3 "$root/tools/deps.py" fetch stb >/dev/null
 "$cxx" -std=c++20 -O2 -w "$root/tools/font-baker/bake_font.cpp" -o "$root/build/host/bake_font"
 for weight in Regular SemiBold; do
     "$root/build/host/bake_font" "$root/third_party/fonts/Inter-$weight.ttf" \

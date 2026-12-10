@@ -187,7 +187,8 @@ class ToolTests(unittest.TestCase):
         self.assertNotIn("MkPFS", workflow)
         self.assertIn("run: make app", workflow)
         self.assertIn('sha256sum "$TITLE_ID.zip" > SHA256SUMS', workflow)
-        self.assertIn("pip install --no-index --no-deps --require-hashes", workflow)
+        # The wheel comes from deps.json, which checks its SHA-256 before pip sees it.
+        self.assertIn('pip install --no-index --no-deps "$(python3 tools/deps.py fetch --print ps5-pkgkit)"', workflow)
         self.assertIn(
             'ps5-pkgkit build "dist/$TITLE_ID" -o "$package" --level fast', workflow
         )
